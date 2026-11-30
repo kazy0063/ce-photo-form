@@ -2088,21 +2088,28 @@ if (item.type === "combobox") {
 
   datalist.id = listId;
 
-  (item.options || [])
-    .forEach(opt => {
+const options =
+  item.source === "stores"
+    ? storeMaster.map(
+        x => `${x.storeno} ${x.storename}`
+      )
+    : (item.options || []);
 
-      const option =
-        document.createElement(
-          "option"
-        );
+options.forEach(opt => {
 
-      option.value = opt;
+  const option =
+    document.createElement(
+      "option"
+    );
 
-      datalist.appendChild(
-        option
-      );
+  option.value = opt;
 
-    });
+  datalist.appendChild(
+    option
+  );
+
+});
+
 
   input.oninput = () =>
     saveDraft(
