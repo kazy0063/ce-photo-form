@@ -2186,7 +2186,7 @@ row.onclick = () => {
     text
   );
 
-  const parts = text.split(" ");
+  const parts = text.trim().split(/\s+/);
 
   if (parts.length >= 2) {
 
