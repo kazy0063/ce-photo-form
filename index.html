@@ -337,7 +337,48 @@ button.submit {
     0 4px 12px rgba(0,0,0,.25);
 }
 
+.combo-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+    top: calc(100% + 4px);
 
+  z-index: 1000;
+
+  background: #fff;
+
+  max-height: 240px;
+  overflow-y: auto;
+
+  border: 1px solid #ccc;
+  border-radius: 8px;
+
+  display: none;
+
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+.combo-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.combo-item:last-child {
+  border-bottom: none;
+}
+
+.combo-item:hover {
+  background: #f4f6f8;
+}
+
+.combo-empty {
+  padding: 12px;
+  color: #888;
+}
+  
 </style>
 </head>
 
@@ -2056,11 +2097,13 @@ if (item.type === "date") {
     div.appendChild(textarea);
     }
 
-  // COMBOBOX
+// COMBOBOX
 if (item.type === "combobox") {
 
+  div.style.position = "relative";
   const input =
     document.createElement("input");
+  
 
   input.type = "text";
 
@@ -2073,52 +2116,135 @@ if (item.type === "combobox") {
   input.value =
     draft[item.bind] || "";
 
-  const listId =
-    "list_" + item.bind;
+  const listDiv =
+    document.createElement("div");
 
-  input.setAttribute(
-    "list",
-    listId
+  listDiv.className =
+    "combo-list";
+
+  const options =
+    item.source === "stores"
+      ? storeMaster.map(
+          x => `${x.storeno} ${x.storename}`
+        )
+      : (item.options || []);
+
+  function renderOptions(keyword = "") {
+
+    listDiv.innerHTML = "";
+
+    const items =
+      options
+        .filter(x =>
+          x
+            .toLowerCase()
+            .includes(
+              keyword.toLowerCase()
+            )
+        );
+
+
+    if (items.length === 0) {
+
+      const empty =
+        document.createElement(
+          "div"
+        );
+
+      empty.className =
+        "combo-empty";
+
+      empty.textContent =
+        "候補なし";
+
+      listDiv.appendChild(
+        empty
+      );
+
+      return;
+    }
+
+    items.forEach(text => {
+
+      const row =
+        document.createElement(
+          "div"
+        );
+
+      row.className =
+        "combo-item";
+
+      row.textContent =
+        text;
+
+row.onclick = () => {
+
+  input.value = text;
+
+  saveDraft(
+    item.bind,
+    text
   );
 
-  const datalist =
-    document.createElement(
-      "datalist"
+  listDiv.style.display =
+    "none";
+
+  input.blur();
+};
+
+      listDiv.appendChild(
+        row
+      );
+
+    });
+
+  }
+
+  input.onfocus = () => {
+
+    renderOptions(
+      input.value
     );
 
-  datalist.id = listId;
+    listDiv.style.display =
+      "block";
 
-const options =
-  item.source === "stores"
-    ? storeMaster.map(
-        x => `${x.storeno} ${x.storename}`
-      )
-    : (item.options || []);
+  };
 
-options.forEach(opt => {
+  input.oninput = () => {
 
-  const option =
-    document.createElement(
-      "option"
-    );
-
-  option.value = opt;
-
-  datalist.appendChild(
-    option
-  );
-
-});
-
-
-  input.oninput = () =>
     saveDraft(
       item.bind,
       input.value
     );
 
+    renderOptions(
+      input.value
+    );
+
+    listDiv.style.display =
+      "block";
+  };
+
+  document.addEventListener(
+    "click",
+    e => {
+
+      if (
+        !div.contains(
+          e.target
+        )
+      ) {
+
+        listDiv.style.display =
+          "none";
+      }
+
+    }
+  );
+
   div.appendChild(input);
-  div.appendChild(datalist);
+  div.appendChild(listDiv);
 
 }
 
