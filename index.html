@@ -3143,6 +3143,8 @@ const payload = {
 };
 payload.txt103 = draft.txt103 || "";
 payload.txt104 = draft.txt104 || "";
+
+
   
  for (const field of document.querySelectorAll("[data-bind]")) {
 
@@ -3155,6 +3157,8 @@ payload.txt104 = draft.txt104 || "";
   ) {
     payload[key] = field.value;
   }
+
+
 
 if (
   key.startsWith("img") &&
@@ -3169,7 +3173,36 @@ if (
     
   }
 }  
+if (!payload.txt103) {
 
+  let store =
+    storeMaster.find(
+      x =>
+        `${x.storeno} ${x.storename}` ===
+        payload.store
+    );
+
+  if (!store) {
+
+    store =
+      storeMaster.find(
+        x =>
+          String(x.storeno) ===
+          String(payload.store).trim()
+      );
+
+  }
+
+  if (store) {
+
+    payload.txt103 =
+      store.storeno;
+
+    payload.txt104 =
+      store.storename;
+
+  }
+}
 function normalizePayload(payload) {
   Object.keys(payload).forEach(key => {
 
