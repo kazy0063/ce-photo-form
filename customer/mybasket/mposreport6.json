@@ -1,0 +1,23 @@
+﻿{
+"logo": "/logos/mybasket.png",
+"title": "MPOS報告_6",
+"description": "必要事項を記載してください。",
+"parameter1": "mybasket_1",
+"parameter2": "",
+"parameter3": "",
+"parameter4": "",
+"fields": [
+{
+  "type": "combobox",
+  "bind": "store",
+  "label": "店舗",
+    "description": "店番または店名を入力、候補から対象店舗を選択\n\n※候補がない場合\n店番＋半角スペース＋店舗名で手入力して下さい。\n例：店番999、茅場店の場合 → 999 茅場",
+  "source": "stores",
+  "required": true
+},
+  {
+    "type": "message",
+    "label": "有人レジのバージョンアップ作業可能であれば、店舗番号選択後に送信ボタンを押してください。"
+  }
+]
+}
