@@ -1,9 +1,14 @@
 [
   {
-    "sc": "no",
-    "storeno": "no",
-    "storename": "no",
-    "address": "no",
-    "tel": "no"
+    "storeno": "030",
+    "storename": "貢川"
+  },
+  {
+    "storeno": "060",
+    "storename": "田富"
+  },
+  {
+    "storeno": "840",
+    "storename": "甲斐敷島"
   }
 ]
