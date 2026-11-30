@@ -2056,6 +2056,65 @@ if (item.type === "date") {
     div.appendChild(textarea);
     }
 
+  // COMBOBOX
+if (item.type === "combobox") {
+
+  const input =
+    document.createElement("input");
+
+  input.type = "text";
+
+  input.dataset.bind =
+    item.bind;
+
+  input.required =
+    item.required || false;
+
+  input.value =
+    draft[item.bind] || "";
+
+  const listId =
+    "list_" + item.bind;
+
+  input.setAttribute(
+    "list",
+    listId
+  );
+
+  const datalist =
+    document.createElement(
+      "datalist"
+    );
+
+  datalist.id = listId;
+
+  (item.options || [])
+    .forEach(opt => {
+
+      const option =
+        document.createElement(
+          "option"
+        );
+
+      option.value = opt;
+
+      datalist.appendChild(
+        option
+      );
+
+    });
+
+  input.oninput = () =>
+    saveDraft(
+      item.bind,
+      input.value
+    );
+
+  div.appendChild(input);
+  div.appendChild(datalist);
+
+}
+
     // SELECT
 
   if (item.type === "scSelect") {
