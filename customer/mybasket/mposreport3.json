@@ -15,6 +15,9 @@
   "source": "stores",
   "required": true
 },
-{"label": "2. イニシャル処理可能であれば送信","type": "file","bind": "img1","required": true},
+  {
+    "type": "message",
+    "label": "入力不要です。イニシャル処理可能であれば送信ボタンを押してください。"
+  }
 ]
 }
