@@ -11,6 +11,7 @@
   "type": "combobox",
   "bind": "store",
   "label": "店舗",
+    "description": "店舗番号（例: 111）または店舗名を入力してください。",
   "source": "stores",
   "required": true
 },
