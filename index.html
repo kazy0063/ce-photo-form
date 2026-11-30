@@ -2186,6 +2186,22 @@ row.onclick = () => {
     text
   );
 
+  const parts = text.split(" ");
+
+  if (parts.length >= 2) {
+
+    saveDraft(
+      "txt103",
+      parts[0]
+    );
+
+    saveDraft(
+      "txt104",
+      parts.slice(1).join(" ")
+    );
+
+  }
+
   listDiv.style.display =
     "none";
 
