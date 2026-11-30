@@ -108,7 +108,7 @@
       "required": true,
       "showWhen": {
         "bind": "txt0",
-        "value": "H10_問い合わせ"
+        "value": "K4_問い合わせ"
       }
     },
     {
@@ -118,7 +118,7 @@
       "required": true,
       "showWhen": {
         "bind": "txt0",
-        "value": "H10_問い合わせ"
+        "value": "K4_問い合わせ"
       }
     },
     {
