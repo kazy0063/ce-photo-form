@@ -3141,11 +3141,7 @@ const payload = {
   userAgent: navigator.userAgent,
   images: []
 };
-payload.txt103 = draft.txt103 || "";
-payload.txt104 = draft.txt104 || "";
-
-
-  
+ 
  for (const field of document.querySelectorAll("[data-bind]")) {
 
   const key = field.dataset.bind;
@@ -3173,36 +3169,19 @@ if (
     
   }
 }  
-if (!payload.txt103) {
+if (payload.store) {
 
-  let store =
-    storeMaster.find(
-      x =>
-        `${x.storeno} ${x.storename}` ===
-        payload.store
-    );
+  const parts =
+    payload.store.trim().split(/\s+/);
 
-  if (!store) {
+  payload.txt103 =
+    parts[0] || "";
 
-    store =
-      storeMaster.find(
-        x =>
-          String(x.storeno) ===
-          String(payload.store).trim()
-      );
+  payload.txt104 =
+    parts.slice(1).join(" ");
 
-  }
-
-  if (store) {
-
-    payload.txt103 =
-      store.storeno;
-
-    payload.txt104 =
-      store.storename;
-
-  }
 }
+  
 function normalizePayload(payload) {
   Object.keys(payload).forEach(key => {
 
@@ -3219,6 +3198,21 @@ function normalizePayload(payload) {
 }
 
 normalizePayload(payload);
+
+console.log(
+  "store",
+  payload.store
+);
+
+console.log(
+  "txt103",
+  payload.txt103
+);
+
+console.log(
+  "txt104",
+  payload.txt104
+);
 
 console.log(
   "payload before send",
