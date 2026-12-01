@@ -15,6 +15,6 @@
   "source": "stores",
   "required": true
 },
-{"label": "2. 精算対象日設定写真の報告","type": "file","bind": "img1","required": true}
+{"label": "2. 精算対象日設定写真の報告","description": "OCR処理を行います。\nブレが無いように撮影してください。","type": "file","bind": "img1","required": true}
 ]
 }
