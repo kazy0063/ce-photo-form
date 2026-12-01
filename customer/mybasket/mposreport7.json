@@ -15,7 +15,7 @@
   "source": "stores",
   "required": true
 },
-{"label": "2. MPOSバージョン写真の報告","type": "file","bind": "img1","required": true},
+{"label": "2. MPOSバージョン写真の報告","description": "OCR処理を行います。\nブレが無いように撮影してください。","type": "file","bind": "img1","required": true},
 {"label": "3. MPOS用UPSシリアル部分写真の報告","type": "file","bind": "img2","required": true}
 ]
 }
