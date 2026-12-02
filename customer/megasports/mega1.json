@@ -7,6 +7,9 @@
   "parameter3": "",
   "parameter4": "",
   "fields": [
-
+  {
+    "type": "message",
+    "label": "入力不要です。送信ボタンを押すと現在時刻が報告されます。"
+  }
   ]
 }
