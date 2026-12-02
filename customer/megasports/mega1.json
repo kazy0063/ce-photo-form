@@ -21,9 +21,9 @@
       "bind": "txt1",
       "label": "変更後CE名",
       "required": true,
-      "visibleWhen": {
-        "field": "txt0",
-        "equals": "あり"
+      "showWhen": {
+        "bind": "txt0",
+        "value": "あり"
       }
     },
     {
@@ -31,9 +31,9 @@
       "bind": "txt2",
       "label": "変更後CE連絡先",
       "required": true,
-      "visibleWhen": {
-        "field": "txt0",
-        "equals": "あり"
+      "showWhen": {
+        "bind": "txt0",
+        "value": "あり"
       }
     }
   ]
