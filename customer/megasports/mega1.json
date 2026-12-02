@@ -6,9 +6,9 @@
   "parameter3": "",
   "parameter4": "",
   "fields": [
-        {
+    {
       "type": "dropdown",
-      "id": "workerChange",
+      "bind": "txt0",
       "label": "作業員変更有無",
       "required": true,
       "options": [
@@ -18,22 +18,21 @@
     },
     {
       "type": "text",
-      "bind": "txt1"
+      "bind": "txt1",
       "label": "変更後CE名",
       "required": true,
       "visibleWhen": {
-        "field": "workerChange",
+        "field": "txt0",
         "equals": "あり"
       }
     },
     {
       "type": "tel",
-      "id": "ceTel",
-      "bind": "txt2"
+      "bind": "txt2",
       "label": "変更後CE連絡先",
       "required": true,
       "visibleWhen": {
-        "field": "workerChange",
+        "field": "txt0",
         "equals": "あり"
       }
     }
