@@ -1,15 +1,41 @@
-﻿{
+{
   "logo": "/logos/megasports.png",
-  "title": "メガスポーツ作業連絡フォーム",
-  "description": "種別を選択してください。",
+  "title": "メガスポーツ_事前連絡フォーム",
   "parameter1": "megasports",
   "parameter2": "",
   "parameter3": "",
   "parameter4": "",
   "fields": [
-  {
-    "type": "message",
-    "label": "入力不要です。送信ボタンを押すと現在時刻が報告されます。"
-  }
+        {
+      "type": "dropdown",
+      "id": "workerChange",
+      "label": "作業員変更有無",
+      "required": true,
+      "options": [
+        "なし",
+        "あり"
+      ]
+    },
+    {
+      "type": "text",
+      "bind": "txt1"
+      "label": "変更後CE名",
+      "required": true,
+      "visibleWhen": {
+        "field": "workerChange",
+        "equals": "あり"
+      }
+    },
+    {
+      "type": "tel",
+      "id": "ceTel",
+      "bind": "txt2"
+      "label": "変更後CE連絡先",
+      "required": true,
+      "visibleWhen": {
+        "field": "workerChange",
+        "equals": "あり"
+      }
+    }
   ]
 }
