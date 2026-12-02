@@ -7,7 +7,7 @@
   "parameter4": "",
   "fields": [
     {
-      "type": "dropdown",
+      "type": "select",
       "bind": "txt0",
       "label": "作業員変更有無",
       "required": true,
