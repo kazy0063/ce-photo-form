@@ -10,6 +10,7 @@
       "type": "select",
       "bind": "txt0",
       "label": "作業員変更有無",
+      "description": "変更無の場合はそのまま送信してください。\n有の場合はCE名と連絡先を送信してください。"
       "required": true,
       "options": [
         "なし",
