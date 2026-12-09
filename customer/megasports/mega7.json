@@ -7,7 +7,7 @@
 "parameter3": "",
 "parameter4": "",
 "fields": [
-{"label": "1. 写真①　(仮)移行後の写真","type": "file","bind": "img1","required": true}
+{"label": "1. 写真①　EOD時間戻しツールの実施ログ","type": "file","bind": "img1","required": true}
 
 ]
 }
