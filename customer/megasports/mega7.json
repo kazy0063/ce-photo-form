@@ -1,15 +1,12 @@
 ﻿{
 "logo": "/logos/megasports.png",
 "title": "データ移行作業完了",
-"description": "何もなければそのまま送信してください。",
+"description": "指定された写真を送信してください。",
 "parameter1": "megasports",
 "parameter2": "",
 "parameter3": "",
 "parameter4": "",
 "fields": [
-  {
-    "type": "message",
-    "label": "入力不要です。送信ボタンを押すと現在時刻が報告されます。"
-  }
+"label": "1. 写真①　(仮)移行作業後の写真","type": "file","bind": "img1","required": true}
 ]
 }
