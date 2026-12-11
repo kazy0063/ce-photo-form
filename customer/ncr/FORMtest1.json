@@ -18,7 +18,7 @@
 {"label":"シリアル番号(OCR結果)","description":"※シリアル1行のみを撮影してください","type":"text","bind":"txt103","enableSerialPhoto":true,"photoBind":"img101","showWhen":{"bind":"txt100","value":"写真"}},
 {"label":"シリアル番号","description":"そのまま入力してください","type":"text","bind":"txt102","showWhen":{"bind":"txt100","value":"手入力"}},
 {"label":"8. スキャン機能_サンプル","description":"D888","type":"text","bind":"txt6","enableScan":true,"required":true},
-{"label":"メッセージのみ_サンプル","type":"message"},
+{"label":"メッセージのみ_サンプル_以下はSCを選択することで、その次の選択肢にて担当店舗のみが表示されます。","type":"message"},
 {"label":"SC選択. Q10","description":"説明文サンプル_D1000","type":"scSelect","bind":"txt7","required":true},
 {"label":"店舗選択. Q11","description":"説明文サンプル_D1110","type":"storeSelect","bind":"txt99","required":true}
 ]
