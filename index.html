@@ -804,10 +804,10 @@ fetch(
   // CEDB.json 読み込み
   // ======================================
 
-  const ceResponse = await fetch(
-    "./CEDB.json",
-    { cache: "no-store" }
-  );
+const ceResponse = await fetch(
+  `./customer/${customer}/CEDB.json`,
+  { cache: "no-store" }
+);
 
   if (!ceResponse.ok) {
     throw new Error(
