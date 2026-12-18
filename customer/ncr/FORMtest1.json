@@ -7,6 +7,19 @@
 "parameter3": "",
 "parameter4": "",
 "fields": [
+{
+  "label": "担当CEの所属SC",
+  "type": "ceScSelect",
+  "bind": "txt200",
+  "required": true
+},
+{
+  "label": "担当CE名",
+  "type": "ceSelect",
+  "bind": "txt201",
+  "required": true
+},
+
 {"label":"1. 一行テキスト_サンプル","description":"説明文サンプル_D111","type":"text","bind":"txt1","required":true},
 {"label":"2. 複数行テキスト_サンプル","description":"説明文サンプル_D222","type":"textarea","bind":"txt2","required":true},
 {"type":"combobox","bind":"store","label":"3. DB利用_サンプル","description":"説明文サンプル_D333","source":"stores","required":true},
