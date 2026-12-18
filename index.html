@@ -2307,7 +2307,91 @@ row.onclick = () => {
 }
 
     // SELECT
+// ======================================
+// CE所属SC選択
+// ======================================
+if (item.type === "ceScSelect") {
 
+  const select = document.createElement("select");
+
+  select.dataset.bind = item.bind;
+  select.required = item.required || false;
+
+  const firstOption = document.createElement("option");
+  firstOption.value = "";
+  firstOption.textContent = "SCを選択してください";
+  select.appendChild(firstOption);
+
+  // CEDB.jsonからSC一覧を重複なしで取得
+  const scList = [...new Set(
+    ceMaster.map(ce => ce.SC).filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b, "ja"));
+
+  scList.forEach(sc => {
+    const option = document.createElement("option");
+    option.value = sc;
+    option.textContent = sc;
+    select.appendChild(option);
+  });
+
+  select.onchange = () => {
+
+    saveDraft(item.bind, select.value);
+
+    const ceSelect = document.querySelector(
+      '[data-bind="txt201"]'
+    );
+
+    if (!ceSelect) return;
+
+    ceSelect.innerHTML = "";
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "CEを選択してください";
+    ceSelect.appendChild(first);
+
+    const members = ceMaster.filter(
+      ce => ce.SC === select.value
+    );
+
+    members.forEach(ce => {
+      const option = document.createElement("option");
+      option.value = ce.CECODE;
+      option.textContent = ce.CENAME;
+      ceSelect.appendChild(option);
+    });
+
+    ceSelect.value = "";
+    saveDraft("txt201", "");
+  };
+
+  div.appendChild(select);
+}
+
+// ======================================
+// CE氏名選択
+// ======================================
+if (item.type === "ceSelect") {
+
+  const select = document.createElement("select");
+
+  select.dataset.bind = item.bind;
+  select.required = item.required || false;
+
+  const option = document.createElement("option");
+  option.value = "";
+  option.textContent = "最初にSCを選択してください";
+
+  select.appendChild(option);
+
+  select.onchange = () => {
+    saveDraft(item.bind, select.value);
+  };
+
+  div.appendChild(select);
+}
+    
   if (item.type === "scSelect") {
 
     const select =
