@@ -651,6 +651,7 @@ const formType =
     .get("form");
   
 let storeMaster = [];
+let ceMaster = [];
 let scanMode = "";
 
 const requestId =  new URLSearchParams(location.search).get("id");
@@ -792,14 +793,54 @@ fetch(
   `./customer/${customer}/stores.json`
 )
 .then(res => res.json())
-.then(data => {
+.then(async data => {
 
   storeMaster = data;
 
   console.log("stores");
   console.log(storeMaster);
 
-  // form.json読込
+  // ======================================
+  // CEDB.json 読み込み
+  // ======================================
+
+  const ceResponse = await fetch(
+    "./CEDB.json",
+    { cache: "no-store" }
+  );
+
+  if (!ceResponse.ok) {
+    throw new Error(
+      `CEDB.json HTTP ${ceResponse.status}`
+    );
+  }
+
+  const ceData = await ceResponse.json();
+
+  if (!Array.isArray(ceData)) {
+    throw new Error(
+      "CEDB.jsonの形式が不正です"
+    );
+  }
+
+  ceMaster = ceData.filter(ce =>
+    ce.SC &&
+    ce.CENAME &&
+    ce.CECODE &&
+    ce.CECODE !== "-"
+  );
+
+  console.log(
+    "CEDB読み込み成功:",
+    ceMaster.length
+  );
+
+  console.log("ceMaster:", ceMaster);
+
+  // ======================================
+  // 客先別フォームJSON読み込み
+  // ======================================
+
   return fetch(
     `./customer/${customer}/${formType}.json`
   );
