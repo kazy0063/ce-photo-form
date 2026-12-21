@@ -3449,6 +3449,20 @@ function normalizePayload(payload) {
 
 normalizePayload(payload);
 
+// ======================================
+// シリアル番号をtxt101に統一
+// ======================================
+
+if (payload.txt100 === "写真") {
+
+  payload.txt101 = payload.txt103 || "";
+
+} else if (payload.txt100 === "手入力") {
+
+  payload.txt101 = payload.txt102 || "";
+
+}  
+  
 console.log(
   "store",
   payload.store
