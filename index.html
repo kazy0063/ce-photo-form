@@ -2525,9 +2525,23 @@ if (item.type === "ceSelect") {
 
   select.appendChild(option);
 
-  select.onchange = () => {
-    saveDraft(item.bind, select.value);
-  };
+select.onchange = () => {
+
+  // CEコードを保存
+  saveDraft(item.bind, select.value);
+
+  // 選択されたCEを取得
+  const selectedCE = ceMaster.find(
+    ce => String(ce.CECODE) === String(select.value)
+  );
+
+  // CE氏名を保存
+  saveDraft(
+    "txt202",
+    selectedCE ? selectedCE.CENAME : ""
+  );
+
+};
 
   div.appendChild(select);
 }
@@ -3524,6 +3538,17 @@ console.log(
   "txt104",
   payload.txt104
 );
+
+// ======================================
+// CE氏名を送信データに追加
+// ======================================
+
+const selectedCE = ceMaster.find(
+  ce => String(ce.CECODE) === String(payload.txt201)
+);
+
+payload.txt202 = selectedCE ? selectedCE.CENAME : "";
+
 
 console.log(
   "payload before send",
