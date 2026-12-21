@@ -2139,8 +2139,131 @@ if (item.type === "date") {
     div.appendChild(textarea);
     }
 
+// ======================================
+// CE検索専用 Combobox
+// ======================================
+if (
+  item.type === "combobox" &&
+  item.source === "ce"
+) {
+
+  div.style.position = "relative";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "CE名を入力して検索";
+  input.autocomplete = "off";
+
+  // 表示用なのでdata-bindは付けない
+  input.required = item.required || false;
+
+  const listDiv = document.createElement("div");
+  listDiv.className = "combo-list";
+
+  // 送信用CECODE
+  const codeInput = document.createElement("input");
+  codeInput.type = "hidden";
+  codeInput.dataset.bind = item.bind;
+
+  function clearSelection() {
+    codeInput.value = "";
+    saveDraft(item.bind, "");
+  }
+
+  function renderCEOptions(keyword = "") {
+
+    listDiv.innerHTML = "";
+
+    const members = ceMaster.filter(ce => {
+
+      const searchText =
+        `${ce.CENAME} ${ce.SC} ${ce.CECODE}`;
+
+      return searchText
+        .toLowerCase()
+        .includes(keyword.toLowerCase());
+
+    }).slice(0, 50);
+
+    if (members.length === 0) {
+
+      const empty = document.createElement("div");
+      empty.className = "combo-empty";
+      empty.textContent = "候補なし";
+      listDiv.appendChild(empty);
+      return;
+    }
+
+    members.forEach(ce => {
+
+      const row = document.createElement("div");
+      row.className = "combo-item";
+
+      row.textContent =
+        `${ce.CENAME}（${ce.SC}）`;
+
+      row.onclick = () => {
+
+        input.value =
+          `${ce.CENAME}（${ce.SC}）`;
+
+        codeInput.value = ce.CECODE;
+
+        saveDraft(item.bind, ce.CECODE);
+
+        listDiv.style.display = "none";
+
+        input.blur();
+      };
+
+      listDiv.appendChild(row);
+    });
+  }
+
+  input.onfocus = () => {
+    renderCEOptions(input.value);
+    listDiv.style.display = "block";
+  };
+
+  input.oninput = () => {
+    clearSelection();
+    renderCEOptions(input.value);
+    listDiv.style.display = "block";
+  };
+
+  document.addEventListener("click", e => {
+    if (!div.contains(e.target)) {
+      listDiv.style.display = "none";
+    }
+  });
+
+  // 下書き復元
+  const savedCode = draft[item.bind];
+
+  if (savedCode) {
+
+    const ce = ceMaster.find(
+      x => x.CECODE === savedCode
+    );
+
+    if (ce) {
+      input.value =
+        `${ce.CENAME}（${ce.SC}）`;
+
+      codeInput.value = ce.CECODE;
+    }
+  }
+
+  div.appendChild(input);
+  div.appendChild(codeInput);
+  div.appendChild(listDiv);
+}
+    
 // COMBOBOX
-if (item.type === "combobox") {
+if (
+  item.type === "combobox" &&
+  item.source !== "ce"
+) {
 
   div.style.position = "relative";
   const input =
