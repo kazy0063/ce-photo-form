@@ -3,7 +3,7 @@
 "title": "写真テストフォームです",
 "description": "必要事項を記載してください。",
 "parameter1": "ncr",
-"parameter2": "serialtest_ncr",
+"parameter2": "phototest",
 "parameter3": "",
 "parameter4": "",
 "fields": [
