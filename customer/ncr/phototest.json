@@ -2,8 +2,8 @@
 "logo": "/logos/voyix.png",
 "title": "写真テストフォームです",
 "description": "必要事項を記載してください。",
-"parameter1": "serialtest_ncr",
-"parameter2": "",
+"parameter1": "ncr",
+"parameter2": "serialtest_ncr",
 "parameter3": "",
 "parameter4": "",
 "fields": [
