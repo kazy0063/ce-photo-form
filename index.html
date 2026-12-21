@@ -3395,13 +3395,14 @@ const payload = {
 
   const key = field.dataset.bind;
 
-  if (
-    field.type === "text" ||
-    field.tagName === "SELECT" ||
-    field.tagName === "TEXTAREA"
-  ) {
-    payload[key] = field.value;
-  }
+if (
+  field.type === "text" ||
+  field.type === "hidden" ||
+  field.tagName === "SELECT" ||
+  field.tagName === "TEXTAREA"
+) {
+  payload[key] = field.value;
+}
 
 
 
