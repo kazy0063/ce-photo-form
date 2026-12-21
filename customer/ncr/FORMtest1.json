@@ -25,7 +25,7 @@
   "label": "担当CE検索（Combobox）",
   "description": "CE名を入力して候補から選択してください",
   "type": "combobox",
-  "bind": "txt202",
+  "bind": "txt203",
   "source": "ce",
   "required": false
 },
