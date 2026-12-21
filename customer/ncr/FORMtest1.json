@@ -37,7 +37,7 @@
 
 {"type":"combobox","bind":"store","label":"3. DB利用_サンプル","description":"説明文サンプル_D333","source":"stores","required":false},
 {"label":"4. 選択肢_サンプル","description":"説明文サンプル_D444","type":"select","bind":"txt4","options":["AAA","BBB","CCC"],"required":false},
-{"label":"5. 選択肢(その他あり)_サンプル","description":"説明文サンプル_D555","type":"select","bind":"txt5","options":["XXX","YYY","ZZZ"],"required":true,"allowOther":false},
+{"label":"5. 選択肢(その他あり)_サンプル","description":"説明文サンプル_D555","type":"select","bind":"txt5","options":["XXX","YYY","ZZZ"],"required":false,"allowOther":true},
 {"label":"6. シリアル報告形式_サンプル","type":"select","bind":"txt100","options":["バーコード","写真","手入力"],"required":false},
 {"label":"シリアル番号","description":"バーコードを読み取ってください","type":"text","bind":"txt101","enableScan":true,"showWhen":{"bind":"txt100","value":"バーコード"}},
 {"label":"シリアル番号(OCR結果)","description":"※シリアル1行のみを撮影してください","type":"text","bind":"txt103","enableSerialPhoto":true,"photoBind":"img101","showWhen":{"bind":"txt100","value":"写真"}},
