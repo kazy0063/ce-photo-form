@@ -8,7 +8,7 @@
 "parameter4": "",
 "fields": [
 {
-  "label": "担当CEの所属SC",
+  "label": "所属SC",
   "type": "ceScSelect",
   "bind": "txt200",
   "required": true
