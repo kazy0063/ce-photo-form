@@ -1782,6 +1782,23 @@ const payload = {
     }
   }
 
+// ======================================
+// 途中保存時のシリアル番号統一
+// ======================================
+
+if (payload.txt100 === "写真") {
+
+  payload.txt101 = payload.txt103 || "";
+
+} else if (payload.txt100 === "手入力") {
+
+  payload.txt101 = payload.txt102 || "";
+
+} else if (payload.txt100 === "バーコード") {
+
+  payload.txt101 = payload.txt101 || "";
+
+}
   payload.backupId =
     "draft_" +
     Date.now();
@@ -2746,6 +2763,36 @@ select.onchange = () => {
     item.bind,
     select.value
   );
+
+  // ======================================
+  // シリアル取得方法変更時のクリア処理
+  // ======================================
+  if (item.bind === "txt100") {
+
+    const serialBinds = [
+      "txt101", // バーコード
+      "txt102", // 手入力
+      "txt103"  // 写真OCR
+    ];
+
+    serialBinds.forEach(bind => {
+
+      const field = document.querySelector(
+        `[data-bind="${bind}"]`
+      );
+
+      if (field) {
+        field.value = "";
+      }
+
+      saveDraft(bind, "");
+
+    });
+
+    // OCR撮影画像もクリア
+    saveDraft("img101", "");
+
+  }
 
   if (item.allowOther && otherInput) {
 
