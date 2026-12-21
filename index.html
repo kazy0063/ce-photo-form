@@ -2182,10 +2182,11 @@ if (
   codeInput.type = "hidden";
   codeInput.dataset.bind = item.bind;
 
-  function clearSelection() {
-    codeInput.value = "";
-    saveDraft(item.bind, "");
-  }
+ function clearSelection() {
+  codeInput.value = "";
+  saveDraft(item.bind, "");
+  saveDraft("txt204", "");
+}
 
   function renderCEOptions(keyword = "") {
 
@@ -2219,19 +2220,22 @@ if (
       row.textContent =
         `${ce.CENAME}（${ce.SC}）`;
 
-      row.onclick = () => {
+row.onclick = () => {
 
-        input.value =
-          `${ce.CENAME}（${ce.SC}）`;
+  input.value =
+    `${ce.CENAME}（${ce.SC}）`;
 
-        codeInput.value = ce.CECODE;
+  // txt203：CE氏名
+  codeInput.value = ce.CENAME;
+  saveDraft(item.bind, ce.CENAME);
 
-        saveDraft(item.bind, ce.CECODE);
+  // txt204：CEコード
+  saveDraft("txt204", ce.CECODE);
 
-        listDiv.style.display = "none";
+  listDiv.style.display = "none";
 
-        input.blur();
-      };
+  input.blur();
+};
 
       listDiv.appendChild(row);
     });
@@ -2260,14 +2264,14 @@ if (
   if (savedCode) {
 
     const ce = ceMaster.find(
-      x => x.CECODE === savedCode
+      x => x.CENAME === savedCode
     );
 
     if (ce) {
       input.value =
         `${ce.CENAME}（${ce.SC}）`;
 
-      codeInput.value = ce.CECODE;
+      codeInput.value = ce.CENAME;
     }
   }
 
@@ -3549,6 +3553,8 @@ const selectedCE = ceMaster.find(
 
 payload.txt202 = selectedCE ? selectedCE.CENAME : "";
 
+// Comboboxで選択したCEコード
+payload.txt204 = draft.txt204 || "";
 
 console.log(
   "payload before send",
