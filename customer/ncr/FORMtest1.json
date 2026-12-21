@@ -23,7 +23,7 @@
 
 {
   "label": "担当CE検索（Combobox）",
-  "description": "CE名を入力して候補から選択してください",
+  "description": "所属 or CE名 or CE Codeを入力することで\n選択肢が絞られますので、ご自身のお名前を選択してください",
   "type": "combobox",
   "bind": "txt203",
   "source": "ce",
