@@ -2410,18 +2410,35 @@ if (
 
   input.oninput = () => {
 
-    saveDraft(
-      item.bind,
-      input.value
-    );
+  saveDraft(
+    item.bind,
+    input.value
+  );
 
-    renderOptions(
-      input.value
-    );
+  // 店舗情報のみクリア
+  if (item.source === "stores") {
 
-    listDiv.style.display =
-      "block";
-  };
+    [
+      "storeNo",
+      "storeName",
+      "storedata1",
+      "storedata2",
+      "storedata3",
+      "storedata4",
+      "storedata5"
+    ].forEach(key => {
+      saveDraft(key, "");
+    });
+
+  }
+
+  renderOptions(
+    input.value
+  );
+
+  listDiv.style.display =
+    "block";
+};
 
   document.addEventListener(
     "click",
