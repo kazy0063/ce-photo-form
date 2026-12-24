@@ -3523,19 +3523,19 @@ if (
 // 店舗情報をPower Automateへ送信
 // ======================================
 
-if (payload.store) {
+const storeKeys = [
+  "storeNo",
+  "storeName",
+  "storedata1",
+  "storedata2",
+  "storedata3",
+  "storedata4",
+  "storedata5"
+];
 
-  const selectedStore = storeMaster.find(x =>
-    `${x.storeno} ${x.storename}（${x.address || ""} / ${x.tel || ""}）`
-    === payload.store
-  );
-
-  payload.txt103 = selectedStore?.storeno || "";
-  payload.txt104 = selectedStore?.storename || "";
-  payload.txt105 = selectedStore?.address || "";
-  payload.txt106 = selectedStore?.tel || "";
-
-}
+storeKeys.forEach(key => {
+  payload[key] = draft[key] ?? "";
+});
   
 function normalizePayload(payload) {
   Object.keys(payload).forEach(key => {
