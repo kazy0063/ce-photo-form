@@ -2253,7 +2253,7 @@ row.onclick = () => {
   input.blur();
 };
 
-      listDiv.appendChild(row);
+      
     });
   }
 
@@ -2396,62 +2396,6 @@ if (
   });
 }
 
-
-      return;
-    }
-
-    items.forEach(text => {
-
-      const row =
-        document.createElement(
-          "div"
-        );
-
-      row.className =
-        "combo-item";
-
-      row.textContent =
-        text;
-
-row.onclick = () => {
-
-  input.value = text;
-
-  saveDraft(
-    item.bind,
-    text
-  );
-
-  if (item.source === "stores") {
-
-    const selectedStore = storeMaster.find(x =>
-      `${x.storeno} ${x.storename}（${x.address || ""} / ${x.tel || ""}）`
-      === text
-    );
-
-    if (selectedStore) {
-
-      saveDraft("txt103", selectedStore.storeno);
-      saveDraft("txt104", selectedStore.storename);
-      saveDraft("txt105", selectedStore.address || "");
-      saveDraft("txt106", selectedStore.tel || "");
-
-    }
-
-  }
-
-  listDiv.style.display = "none";
-
-  input.blur();
-};
-
-      listDiv.appendChild(
-        row
-      );
-
-    });
-
-  }
 
   input.onfocus = () => {
 
