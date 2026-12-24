@@ -1,10 +1,64 @@
 [
   {
-    "storeno": "",
-    "storename": "",
-    "storedata1": "",
-    "storedata2": "",
-    "storedata3": "",
+    "storeno": "1111",
+    "storename": "NCR茅場",
+    "storedata1": "本社です",
+    "storedata2": "データ②",
+    "storedata3": "データ③",
+    "storedata4": "",
+    "storedata5": ""
+  },
+  {
+    "storeno": "1112",
+    "storename": "NCR海老名",
+    "storedata1": "倉庫です",
+    "storedata2": "データ②",
+    "storedata3": "データ③",
+    "storedata4": "",
+    "storedata5": ""
+  },
+  {
+    "storeno": "1113",
+    "storename": "NCR名古屋",
+    "storedata1": "中部支社です",
+    "storedata2": "データ②",
+    "storedata3": "データ③",
+    "storedata4": "",
+    "storedata5": ""
+  },
+  {
+    "storeno": "1114",
+    "storename": "NCR大阪",
+    "storedata1": "大阪支社です",
+    "storedata2": "データ②",
+    "storedata3": "データ③",
+    "storedata4": "",
+    "storedata5": ""
+  },
+  {
+    "storeno": "2222",
+    "storename": "NNS大阪",
+    "storedata1": "協力会社です",
+    "storedata2": "データ②",
+    "storedata3": "データ③",
+    "storedata4": "",
+    "storedata5": ""
+  },
+  {
+    "storeno": "2223",
+    "storename": "NBS大阪",
+    "storedata1": "協力会社です",
+    "storedata2": "データ②",
+    "storedata3": "データ③",
+    "storedata4": "",
+    "storedata5": ""
+  },
+  {
+    "storeno": "2224",
+    "storename": "ユートランス",
+    "storedata1": "運送業者です",
+    "storedata2": "データ②",
+    "storedata3": "データ③",
     "storedata4": "",
     "storedata5": ""
   }
