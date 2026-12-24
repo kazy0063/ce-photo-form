@@ -2309,11 +2309,13 @@ if (
     "combo-list";
 
   const options =
-    item.source === "stores"
-      ? storeMaster.map(
-          x => `${x.storeno} ${x.storename}`
-        )
-      : (item.options || []);
+const options =
+  item.source === "stores"
+    ? storeMaster.map(
+        x => `${x.storeno} ${x.storename}（${x.address || ""} / ${x.tel || ""}）`
+      )
+    : (item.options || []);
+
 
   function renderOptions(keyword = "") {
 
@@ -2372,21 +2374,23 @@ row.onclick = () => {
     text
   );
 
-  const parts = text.trim().split(/\s+/);
+  const storeText = text.split("（")[0].trim();
 
-  if (parts.length >= 2) {
+const parts = storeText.split(/\s+/);
 
-    saveDraft(
-      "txt103",
-      parts[0]
-    );
+if (parts.length >= 2) {
 
-    saveDraft(
-      "txt104",
-      parts.slice(1).join(" ")
-    );
+  saveDraft(
+    "txt103",
+    parts[0]
+  );
 
-  }
+  saveDraft(
+    "txt104",
+    parts.slice(1).join(" ")
+  );
+
+}
 
   listDiv.style.display =
     "none";
@@ -2614,7 +2618,7 @@ select.onchange = () => {
       store.storeno;
 
     option.text =
-      `${store.storeno} ${store.storename}`;
+      `${store.storeno} ${store.storename}（${store.address || ""} / ${store.tel || ""}）`;
 
     storeSelect.appendChild(
       option
@@ -3486,8 +3490,11 @@ if (
 }  
 if (payload.store) {
 
+  const storeText =
+    payload.store.split("（")[0].trim();
+
   const parts =
-    payload.store.trim().split(/\s+/);
+    storeText.split(/\s+/);
 
   payload.txt103 =
     parts[0] || "";
