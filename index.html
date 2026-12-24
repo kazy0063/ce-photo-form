@@ -1101,6 +1101,27 @@ if (
       );
     }
   }
+// ======================================
+// 店舗情報7項目の復元
+// ======================================
+
+const storeKeys = [
+  "storeNo",
+  "storeName",
+  "storedata1",
+  "storedata2",
+  "storedata3",
+  "storedata4",
+  "storedata5"
+];
+
+storeKeys.forEach(key => {
+
+  const value = payload[key] ?? "";
+
+  saveDraft(key, value);
+
+});
 if (payload.images) {
 
   payload.images.forEach(img => {
