@@ -1781,7 +1781,23 @@ const payload = {
       });
     }
   }
+// ======================================
+// 店舗情報を途中保存
+// ======================================
 
+if (payload.store) {
+
+  const selectedStore = storeMaster.find(x =>
+    `${x.storeno} ${x.storename}（${x.address || ""} / ${x.tel || ""}）`
+    === payload.store
+  );
+
+  payload.txt103 = selectedStore?.storeno || "";
+  payload.txt104 = selectedStore?.storename || "";
+  payload.txt105 = selectedStore?.address || "";
+  payload.txt106 = selectedStore?.tel || "";
+
+}
 // ======================================
 // 途中保存時のシリアル番号統一
 // ======================================
@@ -2374,26 +2390,25 @@ row.onclick = () => {
     text
   );
 
-  const storeText = text.split("（")[0].trim();
+  if (item.source === "stores") {
 
-const parts = storeText.split(/\s+/);
+    const selectedStore = storeMaster.find(x =>
+      `${x.storeno} ${x.storename}（${x.address || ""} / ${x.tel || ""}）`
+      === text
+    );
 
-if (parts.length >= 2) {
+    if (selectedStore) {
 
-  saveDraft(
-    "txt103",
-    parts[0]
-  );
+      saveDraft("txt103", selectedStore.storeno);
+      saveDraft("txt104", selectedStore.storename);
+      saveDraft("txt105", selectedStore.address || "");
+      saveDraft("txt106", selectedStore.tel || "");
 
-  saveDraft(
-    "txt104",
-    parts.slice(1).join(" ")
-  );
+    }
 
-}
+  }
 
-  listDiv.style.display =
-    "none";
+  listDiv.style.display = "none";
 
   input.blur();
 };
@@ -3488,19 +3503,21 @@ if (
     
   }
 }  
+// ======================================
+// 店舗情報をPower Automateへ送信
+// ======================================
+
 if (payload.store) {
 
-  const storeText =
-    payload.store.split("（")[0].trim();
+  const selectedStore = storeMaster.find(x =>
+    `${x.storeno} ${x.storename}（${x.address || ""} / ${x.tel || ""}）`
+    === payload.store
+  );
 
-  const parts =
-    storeText.split(/\s+/);
-
-  payload.txt103 =
-    parts[0] || "";
-
-  payload.txt104 =
-    parts.slice(1).join(" ");
+  payload.txt103 = selectedStore?.storeno || "";
+  payload.txt104 = selectedStore?.storename || "";
+  payload.txt105 = selectedStore?.address || "";
+  payload.txt106 = selectedStore?.tel || "";
 
 }
   
