@@ -2324,46 +2324,78 @@ if (
   listDiv.className =
     "combo-list";
 
-  const options =
-
+ const options =
   item.source === "stores"
-    ? storeMaster.map(
-        x => `${x.storeno} ${x.storename}（${x.address || ""} / ${x.tel || ""}）`
-      )
-    : (item.options || []);
+    ? storeMaster.map(x => ({
+        text: `${x.storeno} ${x.storename}（${x.storedata1 || ""} / ${x.storedata2 || ""}）`,
+        store: x
+      }))
+    : (item.options || []).map(x => ({
+        text: x,
+        store: null
+      }));
 
 
   function renderOptions(keyword = "") {
 
-    listDiv.innerHTML = "";
+  listDiv.innerHTML = "";
 
-    const items =
-      options
-        .filter(x =>
-          x
-            .toLowerCase()
-            .includes(
-              keyword.toLowerCase()
-            )
-        );
+  const items = options.filter(x =>
+    x.text
+      .toLowerCase()
+      .includes(keyword.toLowerCase())
+  );
 
+  if (items.length === 0) {
 
-    if (items.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "combo-empty";
+    empty.textContent = "候補なし";
 
-      const empty =
-        document.createElement(
-          "div"
-        );
+    listDiv.appendChild(empty);
+    return;
+  }
 
-      empty.className =
-        "combo-empty";
+  items.forEach(option => {
 
-      empty.textContent =
-        "候補なし";
+    const row = document.createElement("div");
+    row.className = "combo-item";
 
-      listDiv.appendChild(
-        empty
+    row.textContent = option.text;
+
+    row.onclick = () => {
+
+      input.value = option.text;
+
+      saveDraft(
+        item.bind,
+        option.text
       );
+
+      if (option.store) {
+
+        const store = option.store;
+
+        saveDraft("storeNo", store.storeno || "");
+        saveDraft("storeName", store.storename || "");
+
+        saveDraft("storedata1", store.storedata1 || "");
+        saveDraft("storedata2", store.storedata2 || "");
+        saveDraft("storedata3", store.storedata3 || "");
+        saveDraft("storedata4", store.storedata4 || "");
+        saveDraft("storedata5", store.storedata5 || "");
+
+      }
+
+      listDiv.style.display = "none";
+      input.blur();
+    };
+
+    listDiv.appendChild(row);
+
+  });
+}
+
 
       return;
     }
