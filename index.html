@@ -3260,11 +3260,21 @@ ocrStatus.innerText =
 const serial =
   result.data.text.trim();
 
-
 console.log(
   "OCR:",
   serial
 );
+
+// ======================================
+// OCR完了後、先にカメラを終了
+// ======================================
+
+// カメラと撮影画面を閉じる
+await closeScanner();
+
+// ======================================
+// OCR結果確認
+// ======================================
 
 const useOcr =
   confirm(
@@ -3275,15 +3285,10 @@ const useOcr =
 
 if (!useOcr) {
 
-  ocrStatus.style.display = "none";
-  ocrStatus.innerText = "OCR待機中";
-
-  await closeScanner();
-
+  // キャンセル時は結果を保存しない
   return;
 
 }
-
 const field =
   window.currentConfig.fields.find(
     x =>
@@ -3331,17 +3336,13 @@ if (
 
 // ===== OCR終了 =====
 
-    saveDraft(
-      serialPhotoTarget,
-      base64
-    );
-
-ocrStatus.style.display = "none";
-ocrStatus.innerText = "OCR待機中";
-
-    await closeScanner();
-
-  };
+// OCR撮影画像を保存
+saveDraft(
+  serialPhotoTarget,
+  base64
+);
+    
+};
   
 // ======================================
 // スキャナー終了処理
