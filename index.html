@@ -1350,12 +1350,6 @@ const stream =
     video: {
       facingMode: {
         ideal: "environment"
-      },
-      width: {
-        ideal: 1920
-      },
-      height: {
-        ideal: 1080
       }
     }
   });
@@ -1391,10 +1385,10 @@ const stream =
       zoomSlider.step =
         capabilities.zoom.step || 0.1;
 
-      zoomSlider.value = Math.min(
-        3,
-        capabilities.zoom.max
-      );
+zoomSlider.value = Math.max(
+  capabilities.zoom.min,
+  Math.min(1, capabilities.zoom.max)
+);
 
       await currentTrack.applyConstraints({
         advanced: [{
