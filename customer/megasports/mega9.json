@@ -12,6 +12,7 @@
 {"label": "3. 写真③　領収書","type": "file","bind": "img3","required": true},
 {"label": "4. 写真④　配線処理後の状態","type": "file","bind": "img4","required": true},
 {"label": "5. シリアル報告形式","type":"select","bind":"txt100",
+"description": "写真で取得して結果を確認の上送信してください。\n取得が難しい場合は手入力をお願いします。",
 "options":["バーコード","写真","手入力"],"required":true},
 {
   "label":"シリアル番号",
@@ -48,14 +49,14 @@
   {
   "type": "select",
   "bind": "txt301",
-  "label": "1. 旧ドロワの有無",
+  "label": "6. 旧ドロワの有無",
   "options": ["あり", "なし"],
   "required": true
 },
 {
   "type": "select",
   "bind": "txt302",
-  "label": "2. 旧ドロワ内に残置物がないことを店舗様と確認した",
+  "label": "7. 旧ドロワ内に残置物がないことを店舗様と確認した",
   "options": ["", "はい"],
   "required": true,
   "showWhen": {
