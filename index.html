@@ -1294,6 +1294,141 @@ async function resendSubmission(
 }
 
 // ======================================
+// 複数行OCR カメラ起動
+// ======================================
+async function startMultiOCR(targetBind) {
+
+  // 二重起動防止
+  if (scanRunning) {
+    return;
+  }
+
+  scanMode = "multiOCR";
+  serialPhotoTarget = targetBind;
+
+  scanRunning = true;
+
+  // タイトル変更
+  document.getElementById(
+    "scanTitle"
+  ).textContent = "複数行OCR";
+
+  // 撮影ボタン表示
+  const captureBtn =
+    document.getElementById("capturePhotoBtn");
+
+  captureBtn.style.display = "block";
+  captureBtn.disabled = false;
+
+  // 撮影画面表示
+  document.getElementById(
+    "scanModal"
+  ).style.display = "flex";
+
+  // キャンセル処理
+  document.getElementById(
+    "cancelScanBtn"
+  ).onclick = async () => {
+    await closeScanner();
+  };
+
+  // カメラ表示領域
+  const reader =
+    document.getElementById("reader");
+
+  reader.innerHTML =
+    '<video id="barcode-video" playsinline></video>';
+
+  const video =
+    document.getElementById("barcode-video");
+
+  try {
+
+    // 背面カメラを優先
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: {
+            ideal: "environment"
+          }
+        }
+      });
+
+    currentTrack =
+      stream.getVideoTracks()[0];
+
+    video.srcObject = stream;
+
+    await video.play();
+
+    // ======================================
+    // ズーム設定
+    // ======================================
+    const zoomSlider =
+      document.getElementById("zoomSlider");
+
+    const capabilities =
+      currentTrack.getCapabilities
+        ? currentTrack.getCapabilities()
+        : {};
+
+    if (
+      capabilities.zoom &&
+      capabilities.zoom.min != null &&
+      capabilities.zoom.max != null
+    ) {
+
+      zoomSlider.style.display = "block";
+
+      zoomSlider.min = capabilities.zoom.min;
+      zoomSlider.max = capabilities.zoom.max;
+      zoomSlider.step =
+        capabilities.zoom.step || 0.1;
+
+      zoomSlider.value = Math.min(
+        3,
+        capabilities.zoom.max
+      );
+
+      await currentTrack.applyConstraints({
+        advanced: [{
+          zoom: Number(zoomSlider.value)
+        }]
+      });
+
+      zoomSlider.oninput = async function () {
+
+        try {
+
+          await currentTrack.applyConstraints({
+            advanced: [{
+              zoom: Number(this.value)
+            }]
+          });
+
+        } catch (e) {
+          console.log(e);
+        }
+      };
+
+    } else {
+
+      zoomSlider.style.display = "none";
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    await closeScanner();
+
+    alert(
+      "カメラ起動失敗\n\n" + err
+    );
+  }
+}
+// ======================================
 // シリアル写真撮影
 // ======================================
 
@@ -2183,17 +2318,54 @@ if (item.type === "date") {
   div.appendChild(input);
 }
 
-  // ✅ TEXTAREA
-    if (item.type === "textarea") {
-      const textarea = document.createElement("textarea");
-      textarea.dataset.bind = item.bind;
-      textarea.rows = 4;
-      textarea.value = draft[item.bind] || "";
-      textarea.required = item.required || false;
-      textarea.oninput = () => saveDraft(item.bind, textarea.value);
-      
-    div.appendChild(textarea);
-    }
+// ======================================
+// TEXTAREA
+// 複数行OCR対応
+// ======================================
+if (item.type === "textarea") {
+
+  const textarea =
+    document.createElement("textarea");
+
+  textarea.dataset.bind = item.bind;
+  textarea.rows = 6;
+  textarea.value = draft[item.bind] || "";
+  textarea.required = item.required || false;
+
+  textarea.oninput = () => {
+    saveDraft(item.bind, textarea.value);
+  };
+
+  div.appendChild(textarea);
+
+  // ======================================
+  // 複数行OCRボタン
+  // ======================================
+  if (item.enableMultiOCR) {
+
+    const ocrBtn =
+      document.createElement("button");
+
+    ocrBtn.type = "button";
+    ocrBtn.textContent = "📷 複数行OCR";
+
+    ocrBtn.style.marginTop = "8px";
+    ocrBtn.style.padding = "10px 16px";
+    ocrBtn.style.borderRadius = "8px";
+    ocrBtn.style.border = "none";
+    ocrBtn.style.background = "#28a745";
+    ocrBtn.style.color = "#fff";
+    ocrBtn.style.fontSize = "16px";
+
+    ocrBtn.onclick = () => {
+
+      startMultiOCR(item.bind);
+
+    };
+
+    div.appendChild(ocrBtn);
+  }
+}
 
 // ======================================
 // CE検索専用 Combobox
@@ -3152,9 +3324,13 @@ document
 
     captureBtn.disabled = true;
 
-    if (scanMode !== "serial") {
-      return;
-    }
+if (
+  scanMode !== "serial" &&
+  scanMode !== "multiOCR"
+) {
+  captureBtn.disabled = false;
+  return;
+}
 
     const video =
       document.getElementById(
@@ -3164,25 +3340,32 @@ document
     const vw = video.videoWidth;
 const vh = video.videoHeight;
 
-// scanGuide と同じ範囲
-const cropX = vw * 0.1;
-const cropWidth = vw * 0.8;
+// ======================================
+// OCR撮影範囲
+// ======================================
 
+let cropX;
 let cropY;
+let cropWidth;
 let cropHeight;
 
-if (scanMode === "serial") {
+if (scanMode === "multiOCR") {
 
-  cropY = vh * 0.45;
-  cropHeight = vh * 0.10;
+  // 複数行OCR：映像全体
+  cropX = 0;
+  cropY = 0;
+  cropWidth = vw;
+  cropHeight = vh;
 
 } else {
 
-  cropY = vh * 0.35;
-  cropHeight = vh * 0.3;
+  // シリアルOCR：中央の1行
+  cropX = vw * 0.1;
+  cropY = vh * 0.45;
+  cropWidth = vw * 0.8;
+  cropHeight = vh * 0.10;
 
 }
-
 const canvas =
   document.createElement(
     "canvas"
@@ -3275,91 +3458,108 @@ ocrStatus.innerText =
 
   return;
 }
-  
-const serial =
-  result.data.text.trim();
-
-console.log(
-  "OCR:",
-  serial
-);
-
-// ======================================
-// OCR完了後、先にカメラを終了
+  // ======================================
+// OCR結果取得
 // ======================================
 
-// カメラと撮影画面を閉じる
+// 複数行OCRは改行を維持
+const ocrText =
+  result.data.text;
+
+// 現在のOCRモードを保持
+const currentMode = scanMode;
+
+// 保存先を保持
+const targetBind = serialPhotoTarget;
+
+// カメラを先に終了
 await closeScanner();
 
 // ======================================
 // OCR結果確認
 // ======================================
 
-const useOcr =
-  confirm(
-    "OCR結果\n\n" +
-    serial +
-    "\n\nこの結果を使用しますか？"
-  );
+const useOcr = confirm(
+  "OCR結果\n\n" +
+  ocrText +
+  "\n\nこの結果を使用しますか？"
+);
 
 if (!useOcr) {
-
-  // キャンセル時は結果を保存しない
   return;
-
 }
-const field =
-  window.currentConfig.fields.find(
-    x =>
-      x.photoBind ===
-      serialPhotoTarget
-  );
 
-const target =
-  field?.bind;
+// ======================================
+// 複数行OCR
+// ======================================
 
-console.log(
-  "serialPhotoTarget",
-  serialPhotoTarget
-);
+if (currentMode === "multiOCR") {
 
-console.log(
-  "field",
-  field
-);
+  const textarea =
+    document.querySelector(
+      `[data-bind="${targetBind}"]`
+    );
 
-console.log(
-  "target",
-  target
-);
+  if (textarea) {
 
-const serialInput =
-  document.querySelector(
-    `[data-bind="${target}"]`
-  );
+    // OCR結果をそのまま反映
+    textarea.value = ocrText;
 
-if (
-  target &&
-  serialInput
-) {
+    // 下書き保存
+    saveDraft(
+      targetBind,
+      ocrText
+    );
+  }
 
-  serialInput.value =
-    serial;
+  return;
+}
 
+// ======================================
+// シリアルOCR
+// ======================================
+
+if (currentMode === "serial") {
+
+  const field =
+    window.currentConfig.fields.find(
+      x => x.photoBind === targetBind
+    );
+
+  const serialBind =
+    field?.bind;
+
+  const serialInput =
+    document.querySelector(
+      `[data-bind="${serialBind}"]`
+    );
+
+  if (
+    serialBind &&
+    serialInput
+  ) {
+
+    // シリアルは前後の空白を除去
+    const serial =
+      ocrText.trim();
+
+    serialInput.value =
+      serial;
+
+    saveDraft(
+      serialBind,
+      serial
+    );
+
+  }
+
+  // 既存のシリアル撮影画像を保存
   saveDraft(
-    target,
-    serial
+    targetBind,
+    base64
   );
-
 }
 
-// ===== OCR終了 =====
-
-// OCR撮影画像を保存
-saveDraft(
-  serialPhotoTarget,
-  base64
-);
     
 };
   
