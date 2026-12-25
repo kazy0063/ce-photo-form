@@ -2804,7 +2804,10 @@ if (item.allowOther) {
 
   }
 
-// ✅ 選択変更時
+// ======================================
+// SELECT 選択変更時
+// ======================================
+
 select.onchange = () => {
 
   saveDraft(
@@ -2817,15 +2820,13 @@ select.onchange = () => {
     select.value
   );
 
-  // ======================================
-  // シリアル取得方法変更時のクリア処理
-  // ======================================
+  // シリアル取得方法変更時のクリア
   if (item.bind === "txt100") {
 
     const serialBinds = [
-      "txt101", // バーコード
-      "txt102", // 手入力
-      "txt103"  // 写真OCR
+      "txt101",
+      "txt102",
+      "txt103"
     ];
 
     serialBinds.forEach(bind => {
@@ -2842,9 +2843,7 @@ select.onchange = () => {
 
     });
 
-    // OCR撮影画像もクリア
     saveDraft("img101", "");
-
   }
 
   if (item.allowOther && otherInput) {
@@ -2856,6 +2855,26 @@ select.onchange = () => {
   }
 
 };
+
+// ======================================
+// iPhone Edge対策
+// inputイベントでも表示更新
+// ======================================
+
+select.addEventListener("input", () => {
+
+  saveDraft(
+    item.bind,
+    select.value
+  );
+
+  applyShowWhen(
+    item.bind,
+    select.value
+  );
+
+});
+
 }
 
 // serialPhoto
