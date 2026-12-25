@@ -15,6 +15,14 @@
 {"label":"シリアル番号","description":"そのまま入力してください","type":"text","bind":"txt102","showWhen":{"bind":"txt100","value":"手入力"}},
 {"label":"4. 写真1","description":"写真をアップしてください","type":"file","bind":"img1","required":true},
 {"label":"5. 写真2","description":"写真をアップしてください(任意)","type":"file","bind":"img2","required":false},
-{"label":"6. 写真3","description":"写真をアップしてください(任意)","type":"file","bind":"img3","required":false}
+{"label":"6. 写真3","description":"写真をアップしてください(任意)","type":"file","bind":"img3","required":false},
+
+{
+  "label": "複数行OCR",
+  "description": "撮影した文字をまとめて読み取ります。",
+  "type": "textarea",
+  "bind": "MultiOCR",
+  "enableMultiOCR": true
+}
 ]
 }
