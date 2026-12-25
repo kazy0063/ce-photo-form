@@ -15,7 +15,7 @@
 "description": "写真で取得して結果を確認の上送信してください。\n取得が難しい場合は手入力をお願いします。",
 "options":["バーコード","写真","手入力"],"required":true},
 {
-  "label":シリアル番号",
+  "label":"シリアル番号",
   "description":"バーコードを読み取ってください",
   "type":"text",
   "bind":"txt101",
