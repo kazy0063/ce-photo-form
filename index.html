@@ -3420,12 +3420,53 @@ ocrStatus.innerText =
 let result;
 
 try {
-result =
-  await Tesseract.recognize(
-    canvas,
-    "jpn+eng",
-    {
-      logger: m => {
+// ======================================
+// OCR実行
+// 複数行OCRのみPSM 6
+// ======================================
+
+const currentMode = scanMode;
+
+const worker = await Tesseract.createWorker(
+  "jpn+eng",
+  1,
+  {
+    logger: m => {
+
+      console.log(m);
+
+      if (m.status === "recognizing text") {
+
+        ocrStatus.innerText =
+          `🔍 OCR実行中 ${
+            Math.round(m.progress * 100)
+          } %`;
+      }
+    }
+  }
+);
+
+try {
+
+  if (currentMode === "multiOCR") {
+
+    // PSM 6：単一の文章ブロック
+    await worker.setParameters({
+      tessedit_pageseg_mode: Tesseract.PSM.SINGLE_BLOCK
+    });
+
+  }
+
+  result = await worker.recognize(canvas);
+
+} finally {
+
+  // OCR処理終了後にWorkerを解放
+  await worker.terminate();
+
+}
+
+ocrStatus.innerText = "✅ OCR完了";
 
         console.log(m);
 
