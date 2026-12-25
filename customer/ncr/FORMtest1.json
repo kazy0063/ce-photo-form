@@ -45,6 +45,14 @@
 {"label":"7. スキャン機能_サンプル","description":"バーコードでのテキスト取得です","type":"text","bind":"txt6","enableScan":true,"required":false},
 {"label":"8_1. 写真_サンプル","description":"説明文サンプル_写真１まいめ","type":"file","bind":"img1","required":true},
 {"label":"8_2. 写真_サンプル","description":"説明文サンプル_写真２まいめ(任意の※を確認)","type":"file","bind":"img2","required":false},
-{"label":"8_3. 写真_サンプル","description":"説明文サンプル_写真３まいめ(任意の※を確認)","type":"file","bind":"img3","required":false}
+{"label":"8_3. 写真_サンプル","description":"説明文サンプル_写真３まいめ(任意の※を確認)","type":"file","bind":"img3","required":false},
+
+{
+  "label": "複数行OCR",
+  "description": "撮影した文字をまとめて読み取ります。",
+  "type": "textarea",
+  "bind": "MultiOCR",
+  "enableMultiOCR": true
+}
 ]
 }
