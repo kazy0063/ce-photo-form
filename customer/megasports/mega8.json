@@ -56,7 +56,7 @@
 {
   "type": "select",
   "bind": "txt302",
-  "label": "2. 旧ドロワ内に残置物がないことを店舗様と確認した",
+  "label": "7. 旧ドロワ内に残置物がないことを店舗様と確認した",
   "options": ["", "はい"],
   "required": true,
   "showWhen": {
