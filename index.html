@@ -1345,14 +1345,20 @@ async function startMultiOCR(targetBind) {
   try {
 
     // 背面カメラを優先
-    const stream =
-      await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: {
-            ideal: "environment"
-          }
-        }
-      });
+const stream =
+  await navigator.mediaDevices.getUserMedia({
+    video: {
+      facingMode: {
+        ideal: "environment"
+      },
+      width: {
+        ideal: 1920
+      },
+      height: {
+        ideal: 1080
+      }
+    }
+  });
 
     currentTrack =
       stream.getVideoTracks()[0];
