@@ -3468,27 +3468,6 @@ try {
 
 ocrStatus.innerText = "✅ OCR完了";
 
-        console.log(m);
-
-        if (
-          m.status ===
-          "recognizing text"
-        ) {
-
-          ocrStatus.innerText =
-            `🔍 OCR実行中 ${
-              Math.round(
-                m.progress * 100
-              )
-            } %`;
-        }
-      }
-    }
-  );
-
-ocrStatus.innerText =
-  "✅ OCR完了";
-
 } catch(e) {
 
   console.error(e);
