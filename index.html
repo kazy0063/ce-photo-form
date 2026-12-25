@@ -3124,6 +3124,15 @@ document
   )
   .onclick = async () => {
 
+    const captureBtn =
+      document.getElementById("capturePhotoBtn");
+
+    if (captureBtn.disabled) {
+      return;
+    }
+
+    captureBtn.disabled = true;
+
     if (scanMode !== "serial") {
       return;
     }
@@ -3240,6 +3249,11 @@ ocrStatus.innerText =
   ocrStatus.style.display = "none";
   ocrStatus.innerText = "OCR待機中";
 
+  // 再撮影できるようにする
+  document.getElementById(
+    "capturePhotoBtn"
+  ).disabled = false;
+
   return;
 }
   
@@ -3329,44 +3343,81 @@ ocrStatus.innerText = "OCR待機中";
 
   };
   
+// ======================================
+// スキャナー終了処理
+// バーコード / OCR共通
+// ======================================
 async function closeScanner() {
 
+  // 先にスキャン処理を停止
+  scanRunning = false;
+
+  // カメラ映像を停止
   try {
 
-if (currentControls) {
-  currentControls.stop();
-}
+    if (currentControls) {
+      currentControls.stop();
+    }
 
-if (currentTrack) {
-  currentTrack.stop();
-}
+    const video =
+      document.getElementById("barcode-video");
 
-if (codeReader?.stop) {
-  codeReader.stop();
-}
+    if (video) {
 
+      const stream = video.srcObject;
+
+      if (stream) {
+        stream.getTracks().forEach(track => {
+          track.stop();
+        });
+      }
+
+      video.pause();
+      video.srcObject = null;
+    }
+
+    if (currentTrack) {
+      currentTrack.stop();
+    }
+
+    if (codeReader?.stop) {
+      codeReader.stop();
+    }
 
   } catch (e) {
-
-    console.log(e);
-
+    console.warn("カメラ停止エラー", e);
   }
 
+  // 撮影画面を閉じる
   document.getElementById(
     "scanModal"
   ).style.display = "none";
 
+  // 映像表示をクリア
   document.getElementById(
     "reader"
   ).innerHTML = "";
 
-codeReader = null;
-currentControls = null;
-currentTrack = null;
-scanRunning = false;
-document.getElementById(
-  "capturePhotoBtn"
-).style.display = "none";
+  // OCR表示を初期化
+  const ocrStatus =
+    document.getElementById("ocrStatus");
+
+  ocrStatus.style.display = "none";
+  ocrStatus.innerText = "OCR待機中";
+
+  // 撮影ボタンを初期化
+  const captureBtn =
+    document.getElementById("capturePhotoBtn");
+
+  captureBtn.disabled = false;
+  captureBtn.style.display = "none";
+
+  // 内部状態を初期化
+  codeReader = null;
+  currentControls = null;
+  currentTrack = null;
+  scanMode = "";
+
 }
 
 // ======================================
